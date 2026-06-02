@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinique One Skin Dermatology</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #b9925a;
+      --dark: #1e1b18;
+      --warm-brown: #3a2f2a;
+      --mid-brown: #4c4640;
+      --cream: #fcf9f4;
+      --light-cream: #f7f4ef;
+      --border: #e8ded2;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── ANIMATION SETUP ─── */
+    .anim-fade-up {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.75s cubic-bezier(.22,.68,0,1.2), transform 0.75s cubic-bezier(.22,.68,0,1.2);
+    }
+    .anim-fade-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.8s cubic-bezier(.22,.68,0,1.2), transform 0.8s cubic-bezier(.22,.68,0,1.2);
+    }
+    .anim-fade-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.8s cubic-bezier(.22,.68,0,1.2), transform 0.8s cubic-bezier(.22,.68,0,1.2);
+    }
+    .anim-scale-in {
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.22,.68,0,1.2);
+    }
+    .anim-nav-item {
+      opacity: 0;
+      transform: translateY(-12px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .in-view {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .delay-1 { transition-delay: 0.1s !important; }
+    .delay-2 { transition-delay: 0.2s !important; }
+    .delay-3 { transition-delay: 0.3s !important; }
+    .delay-4 { transition-delay: 0.4s !important; }
+    .delay-5 { transition-delay: 0.5s !important; }
+    .delay-6 { transition-delay: 0.6s !important; }
+    .delay-7 { transition-delay: 0.7s !important; }
+
+    /* ─── NAV ─── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 64px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(2px);
+      box-shadow: 0 4px 20px rgba(58,47,42,0.05);
+    }
+    .logo-wrap { width: 126px; height: 61px; flex-shrink: 0; }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
+
+    .nav-links { display: flex; align-items: center; gap: 0; }
+    .nav-link {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.7px;
+      color: var(--dark);
+      text-decoration: none;
+      padding-left: 32px;
+      transition: color 0.25s ease;
+      white-space: nowrap;
+    }
+    .nav-link:first-child { padding-left: 0; }
+    .nav-link:hover { color: var(--gold); }
+    .nav-link.active {
+      color: var(--gold);
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 2px;
+    }
+
+    .btn-book-nav {
+      background: var(--dark);
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.7px;
+      border: none;
+      border-radius: 4px;
+      padding: 12px 24px;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .btn-book-nav:hover {
+      background: var(--warm-brown);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(58,47,42,0.25);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      min-height: calc(100vh - 77px);
+      min-height: calc(100dvh - 77px);
+      background: #f5ede3;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1440px;
+      width: 100%;
+      padding: 40px 64px;
+    }
+    .hero-content { max-width: 672px; display: flex; flex-direction: column; gap: 16px; }
+    .hero-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 2.8px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 64px;
+      line-height: 80px;
+      color: var(--dark);
+      letter-spacing: -1.28px;
+    }
+    .hero-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 28.8px;
+      color: rgba(58,47,42,0.8);
+      max-width: 512px;
+      padding-top: 6.7px;
+    }
+    .hero-cta-wrap { padding-top: 24px; }
+    .btn-primary {
+      display: inline-block;
+      background: var(--dark);
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.7px;
+      border: none;
+      border-radius: 4px;
+      padding: 20px 40px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 10px 15px -3px rgba(58,47,42,0.1), 0 4px 6px -4px rgba(58,47,42,0.1);
+      transition: background 0.25s ease, transform 0.22s ease, box-shadow 0.25s ease;
+    }
+    .btn-primary:hover {
+      background: var(--warm-brown);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px -4px rgba(58,47,42,0.25);
+    }
+
+    /* ─── SECTION 2: WHY ─── */
+    .section-why {
+      background: white;
+      padding: 120px 163px;
+    }
+    .section-why-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+      align-items: center;
+    }
+    .section-header { text-align: center; max-width: 768px; display: flex; flex-direction: column; gap: 22px; }
+    .section-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 2.8px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 48px;
+      line-height: 57.6px;
+      color: var(--dark);
+    }
+    .section-desc {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 28.8px;
+      color: var(--mid-brown);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 48px;
+      width: 100%;
+    }
+    .feature-card {
+      background: var(--light-cream);
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 41px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+    }
+    .feature-card:hover {
+      box-shadow: 0 12px 40px rgba(58,47,42,0.1);
+      transform: translateY(-4px);
+      border-color: var(--border);
+    }
+    .feature-icon-wrap {
+      background: white;
+      border-radius: 12px;
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.05));
+      flex-shrink: 0;
+    }
+    .feature-icon-wrap img { width: 26px; height: 26px; object-fit: contain; }
+    .feature-card-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 24px;
+      line-height: 33.6px;
+      color: var(--dark);
+      padding-top: 15px;
+    }
+    .feature-card-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 26px;
+      color: rgba(58,47,42,0.7);
+    }
+    .learn-more-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.7px;
+      color: var(--gold);
+      text-decoration: none;
+      transition: gap 0.25s ease, opacity 0.25s ease;
+    }
+    .learn-more-link:hover { gap: 12px; opacity: 0.8; }
+    .learn-more-link img { width: 15px; height: 11px; }
+
+    /* ─── SECTION 3: TEAM ─── */
+    .section-team {
+      background: var(--light-cream);
+      padding: 168px 163px;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 96px;
+      max-width: 100%;
+    }
+    .team-content {
+      grid-column: 8 / span 5;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      justify-content: center;
+    }
+    .team-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 4.2px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .team-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 48px;
+      line-height: 57.6px;
+      letter-spacing: -0.96px;
+      color: var(--dark);
+    }
+    .team-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 29.25px;
+      color: rgba(58,47,42,0.8);
+    }
+    .team-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      margin-top: 16px;
+    }
+    .team-link-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--dark);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 3px;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .team-link-text:hover { color: var(--gold); }
+    .team-link img { width: 31px; height: 15px; margin-left: 8px; }
+
+    .team-images {
+      grid-column: 1 / span 7;
+      position: relative;
+      min-height: 600px;
+      display: flex;
+      align-items: flex-start;
+      padding-bottom: 80px;
+    }
+    .team-img-primary {
+      position: relative;
+      width: 580px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 20px 40px 60px -15px rgba(58,47,42,0.15);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      flex-shrink: 0;
+    }
+    .team-img-primary:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 24px 48px 80px -15px rgba(58,47,42,0.22);
+    }
+    .team-img-primary img { width: 100%; height: auto; display: block; object-fit: contain; }
+
+    .team-img-secondary {
+      position: absolute;
+      left: 56.62%;
+      bottom: -80px;
+      right: -6.62%;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 10px 20px 40px -10px rgba(58,47,42,0.2);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .team-img-secondary:hover {
+      transform: translateY(-4px) scale(1.015);
+      box-shadow: 14px 28px 50px -10px rgba(58,47,42,0.28);
+    }
+    .team-img-secondary img { width: 100%; height: auto; display: block; object-fit: contain; }
+
+    /* ─── SECTION 4: TREATMENTS ─── */
+    .section-treatments {
+      padding: 120px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 64px;
+      background: var(--cream);
+    }
+    .treatments-header { text-align: center; max-width: 768px; }
+    .treatments-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      line-height: 57.6px;
+      color: var(--dark);
+      margin-bottom: 22px;
+    }
+    .treatments-desc {
+      font-size: 18px;
+      line-height: 28.8px;
+      color: var(--mid-brown);
+    }
+
+    /* ─── 3D Flip Cards Slider ─── */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      justify-content: center;
+    }
+
+    .flip-card {
+      perspective: 1200px;
+      height: 380px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-style: preserve-3d;
+    }
+
+    /* Hover & toggle classes for 3D flip card */
+    .flip-card:hover .flip-inner,
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front,
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      padding: 32px 28px;
+    }
+
+    /* Front Card Style */
+    .flip-front {
+      background: white;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(58,47,42,0.03);
+      overflow: hidden;
+      justify-content: flex-end;
+    }
+
+    .front-bg {
+      position: absolute;
+      inset: 0;
+      background-position: center !important;
+      background-size: cover !important;
+      transition: transform 0.6s ease;
+      z-index: 1;
+    }
+
+    .flip-card:hover .front-bg {
+      transform: scale(1.05);
+    }
+
+    .front-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(252, 249, 244, 0.98) 0%, rgba(252, 249, 244, 0.75) 40%, rgba(252, 249, 244, 0.1) 80%, transparent 100%);
+      z-index: 2;
+    }
+
+    .front-content {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .front-num {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .front-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--dark);
+    }
+
+    /* Back Card Style */
+    .flip-back {
+      background: white;
+      border: 1px solid var(--gold);
+      color: var(--dark);
+      transform: rotateY(180deg);
+      box-shadow: 0 8px 30px rgba(185,146,90,0.08);
+      justify-content: space-between;
+    }
+
+    .back-num {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+
+    .back-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--dark);
+      margin-top: 12px;
+      margin-bottom: 8px;
+    }
+
+    .back-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--mid-brown);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .back-link {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      margin-top: 16px;
+      transition: letter-spacing 0.25s ease;
+    }
+
+    .back-link:hover {
+      letter-spacing: 0.12em;
+    }
+
+    .treatments-cta-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    .btn-outline-dark {
+      display: inline-block;
+      background: var(--dark);
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 4px;
+      padding: 20px 48px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.25s ease, transform 0.22s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-outline-dark:hover {
+      background: var(--warm-brown);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(58,47,42,0.22);
+    }
+
+    /* ─── SECTION 5: TECHNOLOGY ─── */
+    .section-tech {
+      position: relative;
+      background: #3a2f2a;
+      padding: 119px 163px 120px;
+      overflow: hidden;
+      min-height: 600px;
+    }
+    .tech-right-image {
+      position: absolute;
+      inset: 0 0 0 40%;
+      display: flex;
+      flex-direction: column;
+    }
+    .tech-right-image img {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .tech-gradient-overlay {
+      position: absolute;
+      inset: 0 0 0 40%;
+      background: linear-gradient(to right, #3a2f2a 0%, rgba(58,47,42,0.6) 50%, rgba(58,47,42,0) 100%);
+    }
+    .tech-content {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .tech-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 3.6px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .tech-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      line-height: 57.6px;
+      color: #f7f4ef;
+    }
+    .tech-desc {
+      font-size: 18px;
+      line-height: 28.8px;
+      color: rgba(255,255,255,0.8);
+      padding-top: 8px;
+    }
+    .tech-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 25px;
+      text-decoration: none;
+      transition: gap 0.25s ease;
+    }
+    .tech-link:hover { gap: 12px; }
+    .tech-link-text {
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.7px;
+      color: var(--gold);
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 2px;
+    }
+    .tech-link img { width: 23px; height: 15px; }
+
+    /* ─── SECTION 6: FORM ─── */
+    .section-form {
+      background: white;
+      padding: 120px 435px;
+    }
+    .form-card {
+      background: var(--light-cream);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 65px;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+    .form-header { text-align: center; display: flex; flex-direction: column; gap: 15px; }
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      line-height: 41.6px;
+      color: var(--dark);
+    }
+    .form-subtitle { font-size: 16px; line-height: 25.6px; color: rgba(58,47,42,0.7); }
+
+    .form-fields { display: flex; flex-direction: column; gap: 23px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-label {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.24px;
+      color: var(--warm-brown);
+    }
+    .form-input {
+      border: 1px solid var(--border);
+      padding: 15px 13px;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      color: rgba(58,47,42,0.3);
+      background: white;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      width: 100%;
+    }
+    .form-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(185,146,90,0.12);
+      color: var(--warm-brown);
+    }
+    .form-input::placeholder { color: rgba(58,47,42,0.3); }
+    .btn-form {
+      width: 100%;
+      background: var(--dark);
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 1.4px;
+      border: none;
+      border-radius: 4px;
+      padding: 20px;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.22s ease, box-shadow 0.25s ease;
+      margin-top: 2px;
+    }
+    .btn-form:hover {
+      background: var(--warm-brown);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(58,47,42,0.22);
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: var(--border);
+      padding: 120px 163px;
+    }
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 64px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .footer-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      line-height: 41.6px;
+      color: var(--dark);
+      margin-bottom: 23px;
+    }
+    .footer-brand-desc {
+      font-size: 16px;
+      line-height: 25.6px;
+      color: var(--mid-brown);
+      max-width: 320px;
+    }
+    .footer-links-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-col-title {
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.7px;
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+    .footer-link {
+      display: block;
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.24px;
+      color: var(--mid-brown);
+      text-decoration: none;
+      margin-bottom: 7px;
+      transition: color 0.2s ease;
+    }
+    .footer-link:hover { color: var(--gold); }
+    .footer-location-title {
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.7px;
+      color: var(--dark);
+      margin-bottom: 23px;
+    }
+    .footer-address {
+      font-size: 16px;
+      line-height: 25.6px;
+      color: var(--mid-brown);
+      margin-bottom: 24px;
+    }
+    .footer-icons { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+    .footer-icon-link { opacity: 0.8; transition: opacity 0.2s ease, transform 0.2s ease; }
+    .footer-icon-link:hover { opacity: 1; transform: translateY(-2px); }
+    .footer-icon-link img { width: 18px; height: 18px; object-fit: contain; display: block; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(58,47,42,0.1);
+      margin-top: 32px;
+      padding-top: 32px;
+      text-align: center;
+    }
+    .footer-copyright {
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.24px;
+      color: rgba(76,70,64,0.6);
+    }
+
+    /* ─── RESPONSIVE CLAMP ─── */
+    @media (max-width: 1400px) {
+      .section-form { padding: 120px 120px; }
+    }
+    @media (max-width: 1200px) {
+      .section-form { padding: 80px 64px; }
+      .section-why { padding: 80px 64px; }
+      .section-team { padding: 100px 64px; }
+      .team-grid { gap: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="logo-wrap anim-nav-item delay-1">
+    <img src="https://www.figma.com/api/mcp/asset/c3f0399a-fbaf-4557-a474-fe983cd6b0d8" alt="Clinique One Skin Logo" />
+  </div>
+  <div class="nav-links">
+    <a href="#" class="nav-link anim-nav-item delay-2">About Us</a>
+    <a href="#" class="nav-link anim-nav-item delay-3">Treatments</a>
+    <a href="#" class="nav-link active anim-nav-item delay-4">exclusive offers</a>
+    <a href="#" class="nav-link anim-nav-item delay-5">Exclusive Offers</a>
+    <a href="#" class="nav-link anim-nav-item delay-6">Payment Plans</a>
+  </div>
+  <button class="btn-book-nav anim-nav-item delay-7">Book Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://www.figma.com/api/mcp/asset/22e77fdc-b9cb-4b15-88b8-2edcf544a0e2" alt="" />
+  </div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow anim-fade-up">COSMETIC DERMATOLOGY CLINIC</div>
+      <div class="hero-title anim-fade-up delay-1">Dermatologist<br>in Laval.</div>
+      <div class="hero-subtitle anim-fade-up delay-2">
+        Experience the full spectrum of cosmetic dermatology
+        under the care of Dr. Ducharme, MD, Dermatologist. We
+        blend clinical excellence with aesthetic artistry. Now
+        welcoming new patients.
+      </div>
+      <div class="hero-cta-wrap anim-fade-up delay-3">
+        <a href="#" class="btn-primary">Book Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: WHY -->
+<section class="section-why">
+  <div class="section-why-inner">
+    <div class="section-header anim-fade-up">
+      <div class="section-title">Why Clinique One Skin<br>Dermatology™</div>
+      <div class="section-desc">
+        Discover aesthetic dermatology shaped by clinical excellence and a philosophy of natural-looking results.
+      </div>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card anim-fade-left">
+        <div class="feature-icon-wrap">
+          <img src="https://www.figma.com/api/mcp/asset/2364a9ab-1a69-4fa5-a24e-497e09790c76" alt="" />
+        </div>
+        <div class="feature-card-title">Dermatologist-Guided Care</div>
+        <div class="feature-card-text">
+          Every journey at Clinique One Skin begins with medical oversight. Dr.
+          Ducharme oversees all treatment protocols, ensuring the highest
+          standards of safety, medical ethics, and procedural precision for every
+          patient.
+        </div>
+        <a href="#" class="learn-more-link">
+          LEARN MORE
+          <img src="https://www.figma.com/api/mcp/asset/80ee8bb6-c501-4f4b-8b26-aeac7d746ac5" alt="" />
+        </a>
+      </div>
+      <div class="feature-card anim-fade-right delay-1">
+        <div class="feature-icon-wrap">
+          <img src="https://www.figma.com/api/mcp/asset/657032e3-d443-430d-8d7a-2e6cb663ed86" alt="" />
+        </div>
+        <div class="feature-card-title">Comprehensive Treatments for Every Concern</div>
+        <div class="feature-card-text">
+          From advanced laser resurfacing to medical-grade skincare, our
+          treatments are meticulously curated to address specific dermatological
+          concerns including melasma, aging, and skin texture, all while honoring
+          your unique beauty.
+        </div>
+        <a href="#" class="learn-more-link">
+          LEARN MORE
+          <img src="https://www.figma.com/api/mcp/asset/80ee8bb6-c501-4f4b-8b26-aeac7d746ac5" alt="" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: TEAM -->
+<section class="section-team">
+  <div class="team-grid">
+    <div class="team-images anim-fade-left">
+      <div class="team-img-primary">
+        <img src="https://www.figma.com/api/mcp/asset/1c51895b-83d2-40bf-9938-98dcaa3f94cb" alt="Dermatologist Dr. Ducharme" />
+      </div>
+      <div class="team-img-secondary">
+        <img src="https://www.figma.com/api/mcp/asset/5911495f-c9d1-4b02-adc9-9a25c1665e4c" alt="Aesthetic Technician at Clinique One Skin" />
+      </div>
+    </div>
+    <div class="team-content anim-fade-right delay-1">
+      <div>
+        <div class="team-eyebrow">OUR EXPERTS</div>
+        <div class="team-title">The Clinique One Skin<br>Dermatology™ Team</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px;">
+        <div class="team-text">
+          The team at Clinique One Skin Dermatology™ brings
+          together medical expertise and a shared passion for
+          aesthetic excellence. We believe in providing a sanctuary
+          where science meets beauty.
+        </div>
+        <div class="team-text">
+          Under the guidance of Dr. Ducharme, our specialists
+          ensure every patient feels seen, understood, and
+          exceptionally cared for through every step of their
+          aesthetic journey.
+        </div>
+      </div>
+      <div class="team-link">
+        <a href="#" class="team-link-text">MEET THE TEAM</a>
+        <img src="https://www.figma.com/api/mcp/asset/32b6ab53-072b-4998-b76d-6de705f45d85" alt="" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: TREATMENTS -->
+<section class="section-treatments">
+  <div class="treatments-header anim-fade-up">
+    <div class="treatments-title">One Skin Dermatology™<br>Treatments</div>
+    <div class="treatments-desc">Explore cosmetic dermatology services designed for health and longevity.</div>
+  </div>
+  
+  <div class="flip-grid anim-fade-up delay-1">
+    <!-- Card 01: Pigmentation Melasma Correction -->
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <!-- Front -->
+        <div class="flip-front">
+          <div class="front-bg" style="background: url('https://www.figma.com/api/mcp/asset/bb578ebd-4b85-46ae-84e6-6fac783e31d6') center/cover;"></div>
+          <div class="front-overlay"></div>
+          <div class="front-content">
+            <div class="front-num">01</div>
+            <div class="front-title">Pigmentation &amp;<br>Melasma Correction</div>
+          </div>
+        </div>
+        <!-- Back -->
+        <div class="flip-back">
+          <div class="back-num">01</div>
+          <h3 class="back-title">Pigmentation &amp;<br>Melasma Correction</h3>
+          <p class="back-desc">Targeted protocols to even skin tone and reduce persistent discoloration.</p>
+          <a href="#" class="back-link">LEARN MORE</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 02: Skin Resurfacing -->
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <!-- Front -->
+        <div class="flip-front">
+          <div class="front-bg" style="background: url('https://www.figma.com/api/mcp/asset/449de28c-3644-4af0-aafa-7d271bb86413') center/cover;"></div>
+          <div class="front-overlay"></div>
+          <div class="front-content">
+            <div class="front-num">02</div>
+            <div class="front-title">Skin Resurfacing</div>
+          </div>
+        </div>
+        <!-- Back -->
+        <div class="flip-back">
+          <div class="back-num">02</div>
+          <h3 class="back-title">Skin Resurfacing</h3>
+          <p class="back-desc">Advanced laser technology to refine texture and stimulate renewal.</p>
+          <a href="#" class="back-link">LEARN MORE</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 03: Medical Facials -->
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <!-- Front -->
+        <div class="flip-front">
+          <div class="front-bg" style="background: url('https://www.figma.com/api/mcp/asset/93885edf-3dab-48f7-884f-f3a449ce83f8') center/cover;"></div>
+          <div class="front-overlay"></div>
+          <div class="front-content">
+            <div class="front-num">03</div>
+            <div class="front-title">Medical Facials</div>
+          </div>
+        </div>
+        <!-- Back -->
+        <div class="flip-back">
+          <div class="back-num">03</div>
+          <h3 class="back-title">Medical Facials</h3>
+          <p class="back-desc">Customized clinical grade treatments for deep purification and glow.</p>
+          <a href="#" class="back-link">LEARN MORE</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 04: Eye Treatment -->
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <!-- Front -->
+        <div class="flip-front">
+          <div class="front-bg" style="background: url('eye-treatment.jpg') center/cover;"></div>
+          <div class="front-overlay"></div>
+          <div class="front-content">
+            <div class="front-num">04</div>
+            <div class="front-title">Eye Treatment</div>
+          </div>
+        </div>
+        <!-- Back -->
+        <div class="flip-back">
+          <div class="back-num">04</div>
+          <h3 class="back-title">Eye Treatment</h3>
+          <p class="back-desc">Specialized solutions for under-eye concerns and rejuvenation.</p>
+          <a href="#" class="back-link">LEARN MORE</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 05: Age-Smart Cosmetic Care -->
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <!-- Front -->
+        <div class="flip-front">
+          <div class="front-bg" style="background: url('https://www.figma.com/api/mcp/asset/05693472-5578-4ed5-995b-49d4bc4d3a40') center/cover;"></div>
+          <div class="front-overlay"></div>
+          <div class="front-content">
+            <div class="front-num">05</div>
+            <div class="front-title">Age-Smart Cosmetic<br>Care</div>
+          </div>
+        </div>
+        <!-- Back -->
+        <div class="flip-back">
+          <div class="back-num">05</div>
+          <h3 class="back-title">Age-Smart Cosmetic<br>Care</h3>
+          <p class="back-desc">Proactive strategies to preserve youthful skin vitality and structural integrity.</p>
+          <a href="#" class="back-link">LEARN MORE</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 06: Full Face Rejuvenation -->
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <!-- Front -->
+        <div class="flip-front">
+          <div class="front-bg" style="background: url('https://www.figma.com/api/mcp/asset/cffa00ba-6c63-49bc-a698-302865d0cecf') center/cover;"></div>
+          <div class="front-overlay"></div>
+          <div class="front-content">
+            <div class="front-num">06</div>
+            <div class="front-title">Full Face<br>Rejuvenation</div>
+          </div>
+        </div>
+        <!-- Back -->
+        <div class="flip-back">
+          <div class="back-num">06</div>
+          <h3 class="back-title">Full Face<br>Rejuvenation</h3>
+          <p class="back-desc">Our signature comprehensive approach for total facial harmony.</p>
+          <a href="#" class="back-link">LEARN MORE</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 07: Hair Restoration -->
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <!-- Front -->
+        <div class="flip-front">
+          <div class="front-bg" style="background: url('https://www.figma.com/api/mcp/asset/850fc4ce-77a0-4aa2-a723-7b315062a90a') center/cover;"></div>
+          <div class="front-overlay"></div>
+          <div class="front-content">
+            <div class="front-num">07</div>
+            <div class="front-title">Hair Restoration</div>
+          </div>
+        </div>
+        <!-- Back -->
+        <div class="flip-back">
+          <div class="back-num">07</div>
+          <h3 class="back-title">Hair Restoration</h3>
+          <p class="back-desc">Medical-led solutions for thinning and density concerns.</p>
+          <a href="#" class="back-link">LEARN MORE</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="treatments-cta-wrap anim-fade-up delay-2">
+    <a href="#" class="btn-outline-dark">EXPLORE OUR FULL RANGE OF TREATMENTS</a>
+  </div>
+</section>
+
+<!-- SECTION 5: TECHNOLOGY & SAFETY -->
+<section class="section-tech">
+  <div class="tech-right-image">
+    <img src="tech-treatment.jpg" alt="Clinical facial treatment close-up" />
+  </div>
+  <div class="tech-gradient-overlay"></div>
+  <div class="tech-content">
+    <div class="tech-eyebrow anim-fade-up">TECHNOLOGY &amp; SAFETY</div>
+    <div class="tech-title anim-fade-up delay-1">Where Evidence Meets Precision</div>
+    <div class="tech-desc anim-fade-up delay-2">
+      Every piece of equipment in our clinic is selected for its clinical backing and proven safety
+      profile. We invest in the latest dermatological advancements to deliver predictable,
+      exceptional results without compromise.
+    </div>
+    <a href="#" class="tech-link anim-fade-up delay-3">
+      <span class="tech-link-text">Discover our treatments</span>
+      <img src="https://www.figma.com/api/mcp/asset/32b6ab53-072b-4998-b76d-6de705f45d85" alt="" />
+    </a>
+  </div>
+</section>
+
+<!-- SECTION 6: CONSULTATION FORM -->
+<section class="section-form">
+  <div class="form-card anim-scale-in">
+    <div class="form-header">
+      <div class="form-title">Reserve Your Complimentary Consultation</div>
+      <div class="form-subtitle">Begin Your Personalized Anti-Aging Experience.</div>
+    </div>
+    <div class="form-fields">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">FULL NAME</label>
+          <input class="form-input" type="text" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">EMAIL ADDRESS</label>
+          <input class="form-input" type="email" placeholder="email@example.com" />
+        </div>
+      </div>
+      <div class="form-group" style="padding-bottom:25px;">
+        <label class="form-label">PHONE NUMBER</label>
+        <input class="form-input" type="tel" placeholder="(555) 000-0000" />
+      </div>
+      <button class="btn-form">NEXT STEP</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid anim-fade-up">
+      <div>
+        <div class="footer-brand-name">CLINIQUE ONE SKIN</div>
+        <div class="footer-brand-desc">
+          A sanctuary of medical excellence and
+          quiet luxury. Experience aesthetic care
+          that honors your natural beauty.
+        </div>
+      </div>
+      <div class="footer-links-grid">
+        <div>
+          <div class="footer-col-title">SERVICES</div>
+          <a href="#" class="footer-link">Dermatology</a>
+          <a href="#" class="footer-link">Medical Aesthetics</a>
+          <a href="#" class="footer-link">Skin / Body Treatments</a>
+          <a href="#" class="footer-link">Lazers</a>
+        </div>
+        <div>
+          <div class="footer-col-title">CLINIC</div>
+          <a href="#" class="footer-link">Our Philosophy</a>
+          <a href="#" class="footer-link">Clinicians</a>
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Terms of Service</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-location-title">LOCATION</div>
+        <div class="footer-address">
+          123 Boulevard de la Renaissance<br>
+          Laval, QC H7P 0A0
+        </div>
+        <div class="footer-icons">
+          <a href="#" class="footer-icon-link"><img src="https://www.figma.com/api/mcp/asset/94003ce9-7a05-4395-a7a8-0039d38dc36c" alt="Social" /></a>
+          <a href="#" class="footer-icon-link"><img src="https://www.figma.com/api/mcp/asset/dc6c0496-878d-450b-b5ae-69b1160aa36a" alt="Social" /></a>
+          <a href="#" class="footer-icon-link"><img src="https://www.figma.com/api/mcp/asset/7245ef66-1401-4156-8685-1504bab0f032" alt="Social" /></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom anim-fade-up delay-2">
+      <div class="footer-copyright">© 2024 Clinique One Skin. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ─── INTERSECTION OBSERVER FOR SCROLL ANIMATIONS ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  // Animate nav on load
+  document.querySelectorAll('.anim-nav-item').forEach((el, i) => {
+    setTimeout(() => el.classList.add('in-view'), 100 + i * 80);
+  });
+
+  // Hero animates on load
+  document.querySelectorAll('.hero .anim-fade-up').forEach((el, i) => {
+    setTimeout(() => el.classList.add('in-view'), 350 + i * 180);
+  });
+
+  // All other animated elements via scroll
+  document.querySelectorAll('.anim-fade-up:not(.hero .anim-fade-up), .anim-fade-left, .anim-fade-right, .anim-scale-in').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
